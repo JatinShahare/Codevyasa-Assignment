@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-metadata
+  namespace: user-metadata
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: user-metadata
+  template:
+    metadata:
+      labels:
+        app: user-metadata
+    spec:
+      containers:
+        - name: user-metadata
+          image: user-metadata-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
